@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { ChefHat, Clock, Users, X } from "lucide-react";
 import type { Recipe } from "@/data/region15";
 
@@ -10,15 +10,24 @@ interface RecipeModalProps {
 }
 
 export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!recipe) return;
 
+    const previouslyFocused = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        onClose();
+        onCloseRef.current();
       }
     };
 
@@ -26,8 +35,9 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus?.();
     };
-  }, [recipe, onClose]);
+  }, [recipe]);
 
   if (!recipe) return null;
 
@@ -41,7 +51,7 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
         aria-modal="true"
         aria-labelledby="recipe-modal-title"
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[90svh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/15 bg-[#071A17] p-6 text-[#F7F3EB] shadow-2xl sm:rounded-3xl sm:p-8"
+        className="max-h-[90svh] w-full max-w-2xl overflow-y-auto overscroll-contain rounded-t-3xl border border-white/15 bg-[#071A17] p-6 text-[#F7F3EB] shadow-2xl sm:rounded-3xl sm:p-8"
       >
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
           <div>
@@ -68,6 +78,7 @@ export function RecipeModal({ recipe, onClose }: RecipeModalProps) {
           </div>
 
           <button
+            ref={closeBtnRef}
             type="button"
             onClick={onClose}
             aria-label="Cerrar receta"

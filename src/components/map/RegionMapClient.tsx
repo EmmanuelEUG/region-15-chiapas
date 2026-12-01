@@ -33,6 +33,7 @@ export default function RegionMapClient({
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<Map<string, L.CircleMarker>>(new Map());
   const onSelectRef = useRef(onSelect);
+  const prevSelectedIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -121,21 +122,35 @@ export default function RegionMapClient({
       }
     });
 
-    if (active) {
+    if (active && prevSelectedIdRef.current !== null && prevSelectedIdRef.current !== selectedId) {
       map.flyTo(active.coords, 10, { duration: 0.85 });
     }
+    prevSelectedIdRef.current = selectedId;
   }, [selectedId]);
+
+  const handleResetBounds = () => {
+    mapRef.current?.fitBounds(REGION_BOUNDS, { padding: [26, 26] });
+  };
 
   return (
     <div className="relative h-[340px] w-full overflow-hidden rounded-2xl border border-[#14B8A6]/30 sm:h-[430px]">
       <div ref={containerRef} className="h-full w-full" />
-      <div className="pointer-events-none absolute top-3 right-3 z-[400] rounded-xl border border-white/15 bg-[#050C0B]/85 px-3 py-2 text-right backdrop-blur-md">
-        <p className="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#5EEAD4]">
-          Chiapas · Sureste de México
-        </p>
-        <p className="text-xs font-medium text-[#F7F3EB]">
-          Región XV · 7 Municipios
-        </p>
+      <div className="absolute top-3 right-3 z-[400] flex flex-col items-end gap-1.5">
+        <div className="pointer-events-none rounded-xl border border-white/15 bg-[#050C0B]/85 px-3 py-2 text-right backdrop-blur-md">
+          <p className="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#5EEAD4]">
+            Chiapas · Sureste de México
+          </p>
+          <p className="text-xs font-medium text-[#F7F3EB]">
+            Región XV · 7 Municipios
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleResetBounds}
+          className="rounded-full border border-[#14B8A6]/45 bg-[#050C0B]/85 px-3 py-1 font-mono-code text-[10px] text-[#5EEAD4] backdrop-blur-md transition hover:bg-[#14B8A6] hover:text-[#050C0B]"
+        >
+          Ver toda la región
+        </button>
       </div>
     </div>
   );

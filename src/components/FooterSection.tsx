@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
 import { ArrowUp, Compass, Download, QrCode, X } from "lucide-react";
 import { MEDIA_ATTRIBUTIONS, REGION_OVERVIEW } from "@/data/region15";
@@ -8,10 +8,17 @@ import { MEDIA_ATTRIBUTIONS, REGION_OVERVIEW } from "@/data/region15";
 export function FooterSection() {
   const [qrOpen, setQrOpen] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState<string>("");
+  const [qrError, setQrError] = useState<boolean>(false);
   const [currentUrl, setCurrentUrl] = useState<string>("");
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!qrOpen) return;
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeBtnRef.current?.focus();
 
     const url =
       typeof window !== "undefined"
@@ -28,11 +35,16 @@ export function FooterSection() {
       .then((dataUrl) => {
         if (!cancelled) {
           setCurrentUrl(url);
+          setQrError(false);
           setQrDataUrl(dataUrl);
         }
       })
       .catch(() => {
-        if (!cancelled) setQrDataUrl("");
+        if (!cancelled) {
+          setCurrentUrl(url);
+          setQrDataUrl("");
+          setQrError(true);
+        }
       });
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -41,7 +53,9 @@ export function FooterSection() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       cancelled = true;
+      document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
+      previouslyFocused?.focus?.();
     };
   }, [qrOpen]);
 
@@ -117,13 +131,14 @@ export function FooterSection() {
             aria-modal="true"
             aria-label="Código QR para compartir la página"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl border border-white/15 bg-[#071A17] p-6 text-center shadow-2xl"
+            className="w-full max-w-sm overscroll-contain rounded-3xl border border-white/15 bg-[#071A17] p-6 text-center shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono-code text-xs uppercase tracking-widest text-[#5EEAD4]">
                 Comparte la exhibición
               </span>
               <button
+                ref={closeBtnRef}
                 type="button"
                 onClick={() => setQrOpen(false)}
                 aria-label="Cerrar código QR"
@@ -141,6 +156,10 @@ export function FooterSection() {
                   alt="Código QR de esta página"
                   className="h-56 w-56"
                 />
+              ) : qrError ? (
+                <div className="flex h-56 w-56 items-center justify-center px-4 text-xs text-[#991B1B]">
+                  No se pudo generar el código QR. Copia directamente el enlace de abajo.
+                </div>
               ) : (
                 <div className="flex h-56 w-56 items-center justify-center text-xs text-[#071A17]">
                   Generando código QR...

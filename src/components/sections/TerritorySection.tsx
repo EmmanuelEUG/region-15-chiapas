@@ -95,54 +95,62 @@ export function TerritorySection() {
         <div className="mt-10 grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Sticky Visual Frame Viewport (desktop) / Active Frame Viewport (mobile) */}
           <div className="lg:sticky lg:top-24 lg:col-span-7">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-white/12 bg-[#071A17] shadow-[0_24px_70px_rgba(0,0,0,0.55)]">
-              {TERRITORY_FRAMES.map((frame, idx) => {
-                const isVisible = idx === activeIndex;
-                return (
-                  <div
-                    key={frame.id}
-                    aria-hidden={!isVisible}
-                    className={`absolute inset-0 transition-all duration-700 ease-out ${
-                      isVisible
-                        ? "scale-100 opacity-100"
-                        : "pointer-events-none scale-105 opacity-0"
-                    }`}
-                  >
-                    {frame.image ? (
-                      <>
-                        <Image
-                          src={frame.image}
-                          alt={frame.imageAlt}
-                          fill
-                          sizes="(max-width: 1024px) 100vw, 58vw"
-                          className="object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#050C0B] via-[#050C0B]/20 to-transparent" />
-                        <div className="absolute right-5 bottom-5 left-5 flex flex-wrap items-end justify-between gap-3">
-                          <div>
-                            <span className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-[#5EEAD4]">
-                              Frame 0{idx + 1} / 03
-                            </span>
-                            <p className="font-display text-2xl font-semibold text-[#F7F3EB]">
-                              {frame.eyebrow}
-                            </p>
-                          </div>
-                          <div className="rounded-xl border border-white/15 bg-[#050C0B]/80 px-3.5 py-2 backdrop-blur-md">
-                            <p className="font-display text-xl font-semibold text-[#D9A441]">
-                              {frame.metric.value}
-                            </p>
-                            <p className="text-[11px] text-white/70">
-                              {frame.metric.label}
-                            </p>
-                          </div>
+            <div
+              data-testid="territory-stage-viewport"
+              className={`relative w-full rounded-3xl border border-white/12 bg-[#071A17] shadow-[0_24px_70px_rgba(0,0,0,0.55)] ${
+                currentFrame.image
+                  ? "aspect-[16/10] overflow-hidden"
+                  : "overflow-visible"
+              }`}
+            >
+              {currentFrame.image ? (
+                TERRITORY_FRAMES.filter((f) => Boolean(f.image)).map((frame) => {
+                  const frameIdx = TERRITORY_FRAMES.findIndex(
+                    (f) => f.id === frame.id,
+                  );
+                  const isVisible = frameIdx === activeIndex;
+                  return (
+                    <div
+                      key={frame.id}
+                      aria-hidden={!isVisible}
+                      className={`absolute inset-0 transition-all duration-700 ease-out ${
+                        isVisible
+                          ? "scale-100 opacity-100"
+                          : "pointer-events-none scale-105 opacity-0"
+                      }`}
+                    >
+                      <Image
+                        src={frame.image!}
+                        alt={frame.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#050C0B] via-[#050C0B]/20 to-transparent" />
+                      <div className="absolute right-5 bottom-5 left-5 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                          <span className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-[#5EEAD4]">
+                            Frame 0{frameIdx + 1} / 03
+                          </span>
+                          <p className="font-display text-2xl font-semibold text-[#F7F3EB]">
+                            {frame.eyebrow}
+                          </p>
                         </div>
-                      </>
-                    ) : (
-                      <AltitudeProfileSvg />
-                    )}
-                  </div>
-                );
-              })}
+                        <div className="rounded-xl border border-white/15 bg-[#050C0B]/80 px-3.5 py-2 backdrop-blur-md">
+                          <p className="font-display text-xl font-semibold text-[#D9A441]">
+                            {frame.metric.value}
+                          </p>
+                          <p className="text-[11px] text-white/70">
+                            {frame.metric.label}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              ) : (
+                <AltitudeProfileSvg />
+              )}
             </div>
 
             {/* Frame progress indicator dots */}

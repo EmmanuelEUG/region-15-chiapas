@@ -9,7 +9,7 @@ import {
   usePrefersReducedMotion,
   useWebGLSupported,
 } from "@/components/three/webglSupport";
-import { GuavaViewerFallback } from "@/components/three/GuavaViewer3D";
+import { GuavaViewerFallback } from "@/components/three/GuavaViewerFallback";
 
 const GuavaViewer3D = dynamic(
   () => import("@/components/three/GuavaViewer3D"),

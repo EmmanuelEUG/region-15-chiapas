@@ -7,10 +7,11 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, MapPin, Sparkles } from "lucide-react";
 import { REGION_OVERVIEW } from "@/data/region15";
 import {
+  prefersReducedMotion,
   usePrefersReducedMotion,
   useWebGLSupported,
 } from "@/components/three/webglSupport";
-import { MesetaTerrainFallback } from "@/components/three/MesetaTerrainCanvas";
+import { MesetaTerrainFallback } from "@/components/three/MesetaTerrainFallback";
 
 const MesetaTerrainCanvas = dynamic(
   () => import("@/components/three/MesetaTerrainCanvas"),
@@ -29,7 +30,7 @@ export function HeroSection() {
   const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    if (reducedMotion || !sectionRef.current) return;
+    if (reducedMotion || prefersReducedMotion() || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
