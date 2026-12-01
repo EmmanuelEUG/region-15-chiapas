@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme inline {
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --color-obsidian: #050C0B;
+  --color-emerald-deep: #071A17;
+  --color-emerald-mid: #0E2B26;
+  --color-montebello: #14B8A6;
+  --color-amber-chiapas: #D9A441;
+  --color-guayaba: #E86F68;
+  --color-ivory: #F7F3EB;
+  --color-ivory-muted: #EBE4D6;
+  --color-ink: #13211E;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #050C0B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom grain overlay for editorial warmth */
+.grain-surface {
+  background-image: radial-gradient(
+    rgba(247, 243, 235, 0.06) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Leaflet editorial dark-emerald framing */
+.leaflet-container {
+  background: #071A17 !important;
+  font-family: var(--font-sans), sans-serif !important;
+  z-index: 10;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #071A17 !important;
+  color: #F7F3EB !important;
+  border: 1px solid rgba(20, 184, 166, 0.35);
+  border-radius: 0.875rem !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-popup-tip {
+  background: #071A17 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(5, 12, 11, 0.72) !important;
+  color: rgba(247, 243, 235, 0.65) !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #14B8A6 !important;
+}
+
+/* Portrait unified duotone treatment */
+.archival-duotone {
+  filter: grayscale(100%) sepia(24%) contrast(108%) brightness(95%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050C0B;
+}
+::-webkit-scrollbar-thumb {
+  background: #173F38;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #14B8A6;
+}
