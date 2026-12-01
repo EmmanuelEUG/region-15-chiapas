@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, MapPin, Sparkles } from "lucide-react";
 import { REGION_OVERVIEW } from "@/data/region15";
 import {
-  hasWebGLSupport,
-  prefersReducedMotion,
+  usePrefersReducedMotion,
+  useWebGLSupported,
 } from "@/components/three/webglSupport";
 import { MesetaTerrainFallback } from "@/components/three/MesetaTerrainCanvas";
 
@@ -25,16 +25,11 @@ gsap.registerPlugin(ScrollTrigger);
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const scrollProgressRef = useRef(0);
-  const [webglReady, setWebglReady] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const webglReady = useWebGLSupported();
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
-    const canWebGL = hasWebGLSupport();
-    const isReduced = prefersReducedMotion();
-    setWebglReady(canWebGL);
-    setReducedMotion(isReduced);
-
-    if (isReduced || !sectionRef.current) return;
+    if (reducedMotion || !sectionRef.current) return;
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
@@ -58,7 +53,7 @@ export function HeroSection() {
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <section

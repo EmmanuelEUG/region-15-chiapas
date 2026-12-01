@@ -1,3 +1,7 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+
 export function hasWebGLSupport(): boolean {
   if (typeof window === "undefined") return false;
   try {
@@ -15,4 +19,22 @@ export function hasWebGLSupport(): boolean {
 export function prefersReducedMotion(): boolean {
   if (typeof window === "undefined" || !window.matchMedia) return false;
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+const emptySubscribe = () => () => {};
+
+export function useWebGLSupported(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => hasWebGLSupport(),
+    () => false,
+  );
+}
+
+export function usePrefersReducedMotion(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => prefersReducedMotion(),
+    () => false,
+  );
 }

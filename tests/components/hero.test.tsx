@@ -6,6 +6,8 @@ import { NAV_CHAPTERS } from "@/data/region15";
 vi.mock("@/components/three/webglSupport", () => ({
   hasWebGLSupport: () => false,
   prefersReducedMotion: () => true,
+  useWebGLSupported: () => false,
+  usePrefersReducedMotion: () => true,
 }));
 
 import { FloatingNav } from "@/components/FloatingNav";
