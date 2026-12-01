@@ -33,9 +33,9 @@ function StylizedGuavaMesh({ reducedMotion }: { reducedMotion: boolean }) {
     const geo = new THREE.SphereGeometry(1.15, 40, 32);
     const pos = geo.attributes.position;
     const colors = new Float32Array(pos.count * 3);
-    const greenYellow = new THREE.Color("#A8C95B");
-    const warmGold = new THREE.Color("#E8C44F");
-    const roseBlush = new THREE.Color("#E86F68");
+    const greenYellow = new THREE.Color("#CFD55F");
+    const warmGold = new THREE.Color("#FFE04A");
+    const roseBlush = new THREE.Color("#FF9781");
     const tmp = new THREE.Color();
 
     for (let i = 0; i < pos.count; i++) {
@@ -134,9 +134,9 @@ function StylizedGuavaMesh({ reducedMotion }: { reducedMotion: boolean }) {
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -1.55, 0]}>
         <ringGeometry args={[0.85, 0.92, 48]} />
         <meshBasicMaterial
-          color="#E86F68"
+          color="#E95543"
           transparent
-          opacity={0.35}
+          opacity={0.42}
           side={THREE.DoubleSide}
         />
       </mesh>
@@ -167,10 +167,10 @@ export default function GuavaViewer3D({
             });
           }}
         >
-          <ambientLight intensity={0.75} />
-          <directionalLight position={[5, 6, 5]} intensity={1.6} color="#FFF4D8" />
-          <pointLight position={[-4, -2, 3]} intensity={1.1} color="#E86F68" />
-          <pointLight position={[3, 2, -4]} intensity={0.9} color="#14B8A6" />
+          <ambientLight intensity={0.82} color="#FFF994" />
+          <directionalLight position={[5, 6, 5]} intensity={1.7} color="#FFE04A" />
+          <pointLight position={[-4, -2, 3]} intensity={1.1} color="#FF9781" />
+          <pointLight position={[3, 2, -4]} intensity={0.9} color="#939947" />
           <StylizedGuavaMesh reducedMotion={reducedMotion} />
           <OrbitControls
             enableZoom={false}

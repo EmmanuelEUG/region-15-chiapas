@@ -40,4 +40,15 @@ describe("Editorial & archival image asset manifest", () => {
       ).toBeLessThan(MAX_BYTES);
     }
   });
+
+  it("has 60 scroll-scrubbable WebP frames for both Hero and Culture journeys", () => {
+    for (const dir of ["frames/hero", "frames/cultura"]) {
+      const absDir = path.join(PUBLIC_DIR, dir);
+      expect(fs.existsSync(absDir), `Missing frame dir: ${dir}`).toBe(true);
+      const files = fs
+        .readdirSync(absDir)
+        .filter((f) => /^frame_\d{3}\.webp$/.test(f));
+      expect(files).toHaveLength(60);
+    }
+  });
 });

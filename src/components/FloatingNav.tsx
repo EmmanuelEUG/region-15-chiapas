@@ -14,7 +14,9 @@ export function FloatingNav() {
       const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
       if (docHeight > 0) {
-        setProgress(Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)));
+        setProgress(
+          Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)),
+        );
       }
 
       for (let i = NAV_CHAPTERS.length - 1; i >= 0; i--) {
@@ -35,19 +37,19 @@ export function FloatingNav() {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
       <nav
         aria-label="Navegación de capítulos"
-        className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-white/12 bg-[#061513]/82 px-4 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl"
+        className="mx-auto flex max-w-6xl items-center justify-between rounded-full border border-[#939947]/30 bg-[#FCF8EE]/92 px-4 py-2.5 text-[#241C14] shadow-[0_12px_36px_rgba(36,28,20,0.16)] backdrop-blur-xl"
       >
         <a
           href="#inicio"
-          className="flex items-center gap-2.5 text-sm font-medium tracking-wide text-[#F7F3EB] transition hover:text-[#14B8A6]"
+          className="flex items-center gap-2.5 text-sm font-semibold tracking-wide text-[#241C14] transition hover:text-[#E95543]"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#14B8A6]/40 bg-[#14B8A6]/15 text-[#14B8A6]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E95543] text-[#FCF8EE]">
             <Compass className="h-3.5 w-3.5" />
           </span>
-          <span className="font-mono-code text-xs uppercase tracking-[0.2em] text-[#D9A441]">
+          <span className="font-display text-lg font-bold tracking-tight text-[#241C14]">
             Región XV
           </span>
-          <span className="hidden text-xs text-white/60 sm:inline">
+          <span className="hidden text-xs font-medium text-[#6C6B32] sm:inline">
             · Chiapas
           </span>
         </a>
@@ -62,11 +64,11 @@ export function FloatingNav() {
                   href={`#${ch.id}`}
                   className={`rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                     isActive
-                      ? "bg-[#14B8A6]/20 text-[#5EEAD4] ring-1 ring-[#14B8A6]/40"
-                      : "text-white/70 hover:bg-white/5 hover:text-white"
+                      ? "bg-[#E95543] text-[#FCF8EE] shadow-sm"
+                      : "text-[#3B3024]/80 hover:bg-[#FFF994]/55 hover:text-[#241C14]"
                   }`}
                 >
-                  <span className="font-mono-code mr-1 text-[10px] opacity-60">
+                  <span className="font-mono-code mr-1 text-[10px] opacity-75">
                     {ch.number}
                   </span>
                   {ch.label}
@@ -82,24 +84,24 @@ export function FloatingNav() {
           onClick={() => setMenuOpen((o) => !o)}
           aria-expanded={menuOpen}
           aria-label="Abrir índice de capítulos"
-          className="flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-[#F7F3EB] lg:hidden"
+          className="flex items-center gap-1.5 rounded-full border border-[#939947]/35 bg-[#F4ECDC] px-3 py-1.5 text-xs font-semibold text-[#241C14] lg:hidden"
         >
           {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           <span>Capítulos</span>
         </button>
       </nav>
 
-      {/* Scroll progress hairline */}
-      <div className="mx-auto mt-1.5 h-[2px] max-w-5xl overflow-hidden rounded-full bg-white/10">
+      {/* Warm Heritage Scroll Progress Hairline */}
+      <div className="mx-auto mt-1.5 h-[3px] max-w-5xl overflow-hidden rounded-full bg-[#241C14]/15">
         <div
-          className="h-full bg-gradient-to-r from-[#14B8A6] via-[#D9A441] to-[#E86F68] transition-[width] duration-150"
+          className="h-full bg-gradient-to-r from-[#939947] via-[#FFE04A] to-[#E95543] transition-[width] duration-150"
           style={{ width: `${progress}%` }}
         />
       </div>
 
       {/* Mobile collapsible chapter drawer */}
       {menuOpen && (
-        <div className="mx-auto mt-2 max-w-md rounded-2xl border border-white/15 bg-[#071A17]/95 p-3 shadow-2xl backdrop-blur-xl lg:hidden">
+        <div className="mx-auto mt-2 max-w-md rounded-2xl border border-[#939947]/30 bg-[#FCF8EE]/98 p-3 shadow-2xl backdrop-blur-xl lg:hidden">
           <div className="grid grid-cols-2 gap-1.5">
             {NAV_CHAPTERS.map((ch) => (
               <a
@@ -108,11 +110,15 @@ export function FloatingNav() {
                 onClick={() => setMenuOpen(false)}
                 className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-xs font-medium transition ${
                   activeId === ch.id
-                    ? "bg-[#14B8A6]/20 text-[#5EEAD4] ring-1 ring-[#14B8A6]/40"
-                    : "bg-white/5 text-white/80 hover:bg-white/10"
+                    ? "bg-[#E95543] text-[#FCF8EE]"
+                    : "bg-[#F4ECDC] text-[#241C14] hover:bg-[#FFF994]/60"
                 }`}
               >
-                <span className="font-mono-code text-[10px] text-[#D9A441]">
+                <span
+                  className={`font-mono-code text-[10px] ${
+                    activeId === ch.id ? "text-[#FFF994]" : "text-[#939947]"
+                  }`}
+                >
                   {ch.number}
                 </span>
                 <span>{ch.label}</span>

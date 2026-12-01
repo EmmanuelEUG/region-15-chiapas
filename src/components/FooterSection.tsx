@@ -30,7 +30,7 @@ export function FooterSection() {
       width: 512,
       margin: 2,
       errorCorrectionLevel: "H",
-      color: { dark: "#071A17", light: "#FFFFFF" },
+      color: { dark: "#241C14", light: "#FFFFFF" },
     })
       .then((dataUrl) => {
         if (!cancelled) {
@@ -60,12 +60,12 @@ export function FooterSection() {
   }, [qrOpen]);
 
   return (
-    <footer className="relative border-t border-white/10 bg-[#050C0B] py-16 text-[#F7F3EB]">
+    <footer className="relative border-t border-[#FFF994]/15 bg-[#241C14] py-16 text-[#FCF8EE]">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-10 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-8 border-b border-[#FFF994]/15 pb-10 md:flex-row md:items-end">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-[0.25em] text-[#5EEAD4]">
-              <Compass className="h-4 w-4 text-[#D9A441]" />
+            <div className="inline-flex items-center gap-2 font-mono-code text-xs uppercase tracking-[0.24em] text-[#FFE04A]">
+              <Compass className="h-4 w-4 text-[#FF9781]" />
               <span>
                 {REGION_OVERVIEW.code} · {REGION_OVERVIEW.state}
               </span>
@@ -73,9 +73,9 @@ export function FooterSection() {
             <h2 className="font-display mt-2 text-3xl font-semibold sm:text-4xl">
               {REGION_OVERVIEW.name}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/65">
-              Página interactiva de exhibición cultural y geográfica diseñada para
-              padres de familia y visitantes del evento.
+            <p className="mt-2 text-sm leading-relaxed text-[#FCF8EE]/72">
+              Página interactiva de exhibición cultural y geográfica diseñada
+              para padres de familia y visitantes del evento.
             </p>
           </div>
 
@@ -83,14 +83,14 @@ export function FooterSection() {
             <button
               type="button"
               onClick={() => setQrOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#14B8A6]/45 bg-[#14B8A6]/15 px-5 py-2.5 text-xs font-semibold text-[#5EEAD4] transition hover:bg-[#14B8A6] hover:text-[#050C0B]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#E95543] px-5 py-2.5 text-xs font-semibold text-[#FCF8EE] shadow-md transition hover:bg-[#D44432]"
             >
               <QrCode className="h-4 w-4" />
               Mostrar código QR
             </button>
             <a
               href="#inicio"
-              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs font-medium text-white/85 transition hover:border-white/35"
+              className="inline-flex items-center gap-2 rounded-full border border-[#FFF994]/35 bg-[#35291E] px-5 py-2.5 text-xs font-medium text-[#FFF994] transition hover:bg-[#FFE04A] hover:text-[#241C14]"
             >
               <ArrowUp className="h-4 w-4" />
               Volver arriba
@@ -98,12 +98,11 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Media & Archival Photo Attributions */}
-        <details className="mt-6 rounded-2xl border border-white/8 bg-white/[0.02] p-4 text-xs text-white/55">
-          <summary className="cursor-pointer font-mono-code text-[11px] uppercase tracking-wider text-white/70">
+        <details className="mt-6 rounded-2xl border border-[#FFF994]/12 bg-[#35291E]/55 p-4 text-xs text-[#FCF8EE]/65">
+          <summary className="cursor-pointer font-mono-code text-[11px] uppercase tracking-wider text-[#FFF994]/85">
             Créditos geográficos y atribuciones fotográficas
           </summary>
-          <ul className="mt-3 space-y-1.5 pl-4 list-disc">
+          <ul className="mt-3 list-disc space-y-1.5 pl-4">
             <li>
               Datos territoriales y climáticos basados en INEGI y CEIEG Chiapas
               (Región XV Meseta Comiteca Tojolabal).
@@ -114,16 +113,17 @@ export function FooterSection() {
           </ul>
         </details>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-white/45">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-2 text-xs text-[#FCF8EE]/55">
           <span>Región XV · Meseta Comiteca Tojolabal · Chiapas, México</span>
-          <span className="font-mono-code">{REGION_OVERVIEW.coordinates}</span>
+          <span className="font-mono-code text-[#CFD55F]">
+            {REGION_OVERVIEW.coordinates}
+          </span>
         </div>
       </div>
 
-      {/* Dynamic Client-Side QR Modal */}
       {qrOpen && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#241C14]/82 p-4 backdrop-blur-sm"
           onClick={() => setQrOpen(false)}
         >
           <div
@@ -131,10 +131,10 @@ export function FooterSection() {
             aria-modal="true"
             aria-label="Código QR para compartir la página"
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm overscroll-contain rounded-3xl border border-white/15 bg-[#071A17] p-6 text-center shadow-2xl"
+            className="w-full max-w-sm overscroll-contain rounded-3xl border-2 border-[#FFE04A]/40 bg-[#FCF8EE] p-6 text-center text-[#241C14] shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono-code text-xs uppercase tracking-widest text-[#5EEAD4]">
+              <span className="font-mono-code text-xs font-bold uppercase tracking-widest text-[#939947]">
                 Comparte la exhibición
               </span>
               <button
@@ -142,13 +142,13 @@ export function FooterSection() {
                 type="button"
                 onClick={() => setQrOpen(false)}
                 aria-label="Cerrar código QR"
-                className="rounded-full bg-white/10 p-1.5 text-white/80 hover:bg-white/20"
+                className="rounded-full bg-[#F4ECDC] p-1.5 text-[#241C14] hover:bg-[#E95543] hover:text-[#FCF8EE]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="mt-5 flex justify-center rounded-2xl bg-white p-4">
+            <div className="mt-5 flex justify-center rounded-2xl border border-[#939947]/25 bg-white p-4">
               {qrDataUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -158,16 +158,17 @@ export function FooterSection() {
                 />
               ) : qrError ? (
                 <div className="flex h-56 w-56 items-center justify-center px-4 text-xs text-[#991B1B]">
-                  No se pudo generar el código QR. Copia directamente el enlace de abajo.
+                  No se pudo generar el código QR. Copia directamente el enlace
+                  de abajo.
                 </div>
               ) : (
-                <div className="flex h-56 w-56 items-center justify-center text-xs text-[#071A17]">
+                <div className="flex h-56 w-56 items-center justify-center text-xs text-[#241C14]">
                   Generando código QR...
                 </div>
               )}
             </div>
 
-            <p className="font-mono-code mt-4 break-all text-[11px] text-white/65">
+            <p className="font-mono-code mt-4 break-all text-[11px] text-[#3B3024]/80">
               {currentUrl}
             </p>
 
@@ -175,7 +176,7 @@ export function FooterSection() {
               <a
                 href={qrDataUrl}
                 download="qr-region-15-chiapas.png"
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#14B8A6] px-4 py-2.5 text-xs font-semibold text-[#050C0B] transition hover:bg-[#2DD4BF]"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#E95543] px-4 py-2.5 text-xs font-semibold text-[#FCF8EE] transition hover:bg-[#D44432]"
               >
                 <Download className="h-4 w-4" />
                 Descargar PNG del QR

@@ -31,18 +31,18 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Región XV de Chiapas · Meseta Comiteca Tojolabal",
   description:
-    "Experiencia interactiva de exhibición cultural, geográfica y natural sobre la Región XV de Chiapas: Meseta Comiteca Tojolabal y sus 7 municipios.",
+    "Viaje interactivo de exhibición cultural, tradicional y geográfica por la Región XV de Chiapas: Meseta Comiteca Tojolabal y sus 7 municipios.",
   openGraph: {
     title: "Región XV de Chiapas · Meseta Comiteca Tojolabal",
     description:
-      "Descubre el relieve, los climas, la biodiversidad, la identidad Tojolabal, las recetas comitecas, los personajes ilustres y los frutales de la Meseta Comiteca Tojolabal.",
+      "Recorre la Meseta Comiteca Tojolabal: relieve, climas, flora, fauna, identidad tojolabal, trajes, recetas comitecas, personajes ilustres y huertas de guayaba.",
     locale: "es_MX",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#071A17",
+  themeColor: "#241C14",
   width: "device-width",
   initialScale: 1,
 };
@@ -57,7 +57,7 @@ export default function RootLayout({
       lang="es"
       className={`${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body className="bg-[#050C0B] text-[#F7F3EB] font-sans antialiased selection:bg-[#14B8A6]/30 selection:text-[#F7F3EB]">
+      <body className="bg-[#FCF8EE] text-[#241C14] font-sans antialiased selection:bg-[#FFE04A]/50 selection:text-[#241C14]">
         {children}
       </body>
     </html>

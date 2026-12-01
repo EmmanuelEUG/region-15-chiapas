@@ -14,13 +14,13 @@ import { FloatingNav } from "@/components/FloatingNav";
 import { HeroSection } from "@/components/HeroSection";
 
 describe("HeroSection and FloatingNav", () => {
-  it("renders monumental title, coordinates, and graceful fallback when WebGL is unavailable", () => {
+  it("renders monumental title, coordinates, and scroll-driven frame canvas", () => {
     render(<HeroSection />);
     expect(
       screen.getByRole("heading", { level: 1, name: /Meseta Comiteca\s*Tojolabal/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/16°15′N · 92°08′O/i)).toBeInTheDocument();
-    expect(screen.getByTestId("hero-3d-fallback")).toBeInTheDocument();
+    expect(screen.getByTestId("scroll-frame-canvas-inicio")).toBeInTheDocument();
   });
 
   it("renders navigation anchors for all 7 chapters", () => {

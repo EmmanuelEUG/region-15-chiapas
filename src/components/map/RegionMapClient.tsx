@@ -104,21 +104,21 @@ export default function RegionMapClient({
 
     // Highlighted footprint of Región XV in Chiapas
     L.polygon(REGION_HULL, {
-      color: "#5EEAD4",
+      color: "#FFE04A",
       weight: 2.5,
       dashArray: "7 6",
-      fillColor: "#14B8A6",
-      fillOpacity: 0.16,
+      fillColor: "#CFD55F",
+      fillOpacity: 0.2,
     }).addTo(map);
 
     const markerMap = new Map<string, L.CircleMarker>();
     MUNICIPALITIES.forEach((m: Municipality) => {
       const marker = L.circleMarker(m.coords, {
         radius: m.isRegionalCapital ? 10 : 8,
-        color: "#F7F3EB",
+        color: "#FCF8EE",
         weight: 2.5,
-        fillColor: m.isRegionalCapital ? "#D9A441" : "#14B8A6",
-        fillOpacity: 0.95,
+        fillColor: m.isRegionalCapital ? "#FFE04A" : "#939947",
+        fillOpacity: 0.96,
       })
         .addTo(map)
         .bindTooltip(m.name, {
@@ -166,10 +166,10 @@ export default function RegionMapClient({
       const isCapital = id === "comitan";
       marker.setStyle({
         radius: isSelected ? 12 : isCapital ? 9 : 7,
-        fillColor: isSelected ? "#E86F68" : isCapital ? "#D9A441" : "#14B8A6",
-        color: "#F7F3EB",
+        fillColor: isSelected ? "#E95543" : isCapital ? "#FFE04A" : "#939947",
+        color: "#FCF8EE",
         weight: isSelected ? 3 : 2,
-        fillOpacity: 0.95,
+        fillOpacity: 0.96,
       });
       if (isSelected) {
         marker.bringToFront();
@@ -191,23 +191,23 @@ export default function RegionMapClient({
   };
 
   return (
-    <div className="relative h-[340px] w-full overflow-hidden rounded-2xl border border-[#14B8A6]/35 sm:h-[430px]">
+    <div className="relative h-[340px] w-full overflow-hidden rounded-2xl border-2 border-[#939947]/40 shadow-[0_18px_45px_rgba(36,28,20,0.16)] sm:h-[430px]">
       <div ref={containerRef} className="h-full w-full" />
 
       {/* Top-Right Badge & Reset View */}
       <div className="absolute top-3 right-3 z-[400] flex flex-col items-end gap-1.5">
-        <div className="pointer-events-none rounded-xl border border-white/15 bg-[#050C0B]/85 px-3 py-2 text-right backdrop-blur-md">
-          <p className="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#5EEAD4]">
+        <div className="pointer-events-none rounded-xl border border-[#FFF994]/30 bg-[#241C14]/85 px-3 py-2 text-right backdrop-blur-md">
+          <p className="font-mono-code text-[10px] uppercase tracking-[0.2em] text-[#FFE04A]">
             Chiapas · Sureste de México
           </p>
-          <p className="text-xs font-medium text-[#F7F3EB]">
+          <p className="text-xs font-medium text-[#FCF8EE]">
             Región XV · 7 Municipios
           </p>
         </div>
         <button
           type="button"
           onClick={handleResetBounds}
-          className="rounded-full border border-[#14B8A6]/50 bg-[#050C0B]/85 px-3 py-1 font-mono-code text-[10px] text-[#5EEAD4] backdrop-blur-md transition hover:bg-[#14B8A6] hover:text-[#050C0B]"
+          className="rounded-full border border-[#FFE04A]/55 bg-[#241C14]/88 px-3 py-1 font-mono-code text-[10px] text-[#FFF994] backdrop-blur-md transition hover:bg-[#FFE04A] hover:text-[#241C14]"
         >
           Ver toda la región
         </button>
@@ -217,7 +217,7 @@ export default function RegionMapClient({
       <div
         role="group"
         aria-label="Estilo del mapa"
-        className="absolute bottom-6 left-3 z-[400] inline-flex rounded-full border border-white/15 bg-[#050C0B]/85 p-1 shadow-lg backdrop-blur-md"
+        className="absolute bottom-6 left-3 z-[400] inline-flex rounded-full border border-[#FFF994]/25 bg-[#241C14]/88 p-1 shadow-lg backdrop-blur-md"
       >
         {MAP_STYLES.map((st) => {
           const isActive = mapStyle === st.id;
@@ -226,10 +226,10 @@ export default function RegionMapClient({
               key={st.id}
               type="button"
               onClick={() => setMapStyle(st.id)}
-              className={`rounded-full px-3 py-1 text-[11px] font-medium transition ${
+              className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
                 isActive
-                  ? "bg-[#14B8A6] text-[#050C0B]"
-                  : "text-white/80 hover:text-white"
+                  ? "bg-[#E95543] text-[#FCF8EE]"
+                  : "text-[#FCF8EE]/80 hover:text-[#FFF994]"
               }`}
             >
               {st.label}

@@ -5,7 +5,7 @@ import React from "react";
 const ELEVATION_POINTS = [
   { x: 65, y: 268, label: "Maravilla Tenejapa", alt: "160 m", note: "Selva cálida húmeda" },
   { x: 205, y: 175, label: "Tzimol / El Chiflón", alt: "1,360 m", note: "Cascadas y río San Vicente" },
-  { x: 355, y: 145, label: "Lagunas de Montebello", alt: "1,545 m", note: "Sistema kárstico turquesa" },
+  { x: 355, y: 145, label: "Lagunas de Montebello", alt: "1,545 m", note: "Sistema kárstico lagunar" },
   { x: 480, y: 132, label: "Comitán (Meseta)", alt: "1,635 m", note: "Cabecera regional" },
   { x: 615, y: 68, label: "Cerro Campo José", alt: "2,401 m", note: "Bosque de pino y encino" },
   { x: 735, y: 42, label: "Cumbres Norte", alt: "2,614 m", note: "Techo de la Región XV" },
@@ -15,18 +15,18 @@ export function AltitudeProfileSvg() {
   return (
     <div
       data-testid="altitude-profile-svg"
-      className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#14B8A6]/25 bg-gradient-to-b from-[#071F1B] via-[#061412] to-[#050C0B] p-5 sm:p-7"
+      className="relative flex h-full w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#939947]/35 bg-gradient-to-b from-[#33291E] via-[#2B2218] to-[#241C14] p-5 text-[#FCF8EE] sm:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-[#5EEAD4]">
+          <p className="font-mono-code text-[11px] uppercase tracking-[0.22em] text-[#CFD55F]">
             Corte Topográfico Regional
           </p>
-          <h4 className="font-display mt-1 text-2xl font-semibold text-[#F7F3EB]">
+          <h4 className="font-display mt-1 text-2xl font-semibold text-[#FCF8EE]">
             De la selva oriental a las cumbres de los Altos
           </h4>
         </div>
-        <span className="font-mono-code rounded-full border border-[#D9A441]/35 bg-[#D9A441]/10 px-3 py-1 text-xs text-[#F3C969]">
+        <span className="font-mono-code rounded-full border border-[#FFE04A]/40 bg-[#FFE04A]/15 px-3 py-1 text-xs text-[#FFF994]">
           Desnivel: 2,454 m
         </span>
       </div>
@@ -39,18 +39,18 @@ export function AltitudeProfileSvg() {
       >
         <defs>
           <linearGradient id="altitudeFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#14B8A6" stopOpacity="0.48" />
-            <stop offset="55%" stopColor="#0E4A40" stopOpacity="0.24" />
-            <stop offset="100%" stopColor="#050C0B" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#CFD55F" stopOpacity="0.48" />
+            <stop offset="55%" stopColor="#939947" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#241C14" stopOpacity="0.04" />
           </linearGradient>
           <linearGradient id="ridgeStroke" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#E86F68" />
-            <stop offset="45%" stopColor="#14B8A6" />
-            <stop offset="100%" stopColor="#D9A441" />
+            <stop offset="0%" stopColor="#E95543" />
+            <stop offset="38%" stopColor="#FF9781" />
+            <stop offset="70%" stopColor="#FFE04A" />
+            <stop offset="100%" stopColor="#CFD55F" />
           </linearGradient>
         </defs>
 
-        {/* Horizontal altitude guide lines */}
         {[60, 130, 200, 270].map((y, idx) => (
           <g key={y}>
             <line
@@ -58,13 +58,13 @@ export function AltitudeProfileSvg() {
               y1={y}
               x2="780"
               y2={y}
-              stroke="rgba(247,243,235,0.08)"
+              stroke="rgba(255,249,148,0.12)"
               strokeDasharray="4 6"
             />
             <text
               x="24"
               y={y - 6}
-              fill="rgba(247,243,235,0.42)"
+              fill="rgba(255,249,148,0.6)"
               fontSize="10"
               fontFamily="monospace"
             >
@@ -73,13 +73,11 @@ export function AltitudeProfileSvg() {
           </g>
         ))}
 
-        {/* Filled mountain silhouette */}
         <path
           d="M 40 285 L 65 268 C 120 250, 155 190, 205 175 C 260 158, 305 152, 355 145 C 405 138, 440 135, 480 132 C 535 128, 565 86, 615 68 C 660 52, 695 54, 735 42 L 775 75 L 775 295 L 40 295 Z"
           fill="url(#altitudeFill)"
         />
 
-        {/* Animated topographic curve */}
         <path
           d="M 65 268 C 120 250, 155 190, 205 175 C 260 158, 305 152, 355 145 C 405 138, 440 135, 480 132 C 535 128, 565 86, 615 68 C 660 52, 695 54, 735 42"
           fill="none"
@@ -88,7 +86,6 @@ export function AltitudeProfileSvg() {
           strokeLinecap="round"
         />
 
-        {/* Waypoint pins */}
         {ELEVATION_POINTS.map((pt, idx) => (
           <g key={pt.label}>
             <line
@@ -96,22 +93,22 @@ export function AltitudeProfileSvg() {
               y1={pt.y}
               x2={pt.x}
               y2={288}
-              stroke="rgba(94,234,212,0.22)"
+              stroke="rgba(255,224,74,0.22)"
               strokeDasharray="2 4"
             />
             <circle
               cx={pt.x}
               cy={pt.y}
               r="6"
-              fill="#050C0B"
-              stroke={idx === 0 ? "#E86F68" : idx >= 4 ? "#D9A441" : "#14B8A6"}
+              fill="#241C14"
+              stroke={idx === 0 ? "#E95543" : idx >= 4 ? "#FFE04A" : "#CFD55F"}
               strokeWidth="2.5"
             />
             <text
               x={pt.x}
               y={pt.y - 14}
               textAnchor="middle"
-              fill="#F7F3EB"
+              fill="#FCF8EE"
               fontSize="11"
               fontWeight="600"
               fontFamily="monospace"
@@ -126,11 +123,12 @@ export function AltitudeProfileSvg() {
         {ELEVATION_POINTS.map((pt) => (
           <div
             key={pt.label}
-            className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2"
+            className="rounded-xl border border-[#FFF994]/15 bg-[#FCF8EE]/[0.05] px-3 py-2"
           >
-            <p className="text-xs font-semibold text-[#F7F3EB]">{pt.label}</p>
-            <p className="font-mono-code text-[11px] text-[#5EEAD4]">
-              {pt.alt} · <span className="font-sans text-white/60">{pt.note}</span>
+            <p className="text-xs font-semibold text-[#FCF8EE]">{pt.label}</p>
+            <p className="font-mono-code text-[11px] text-[#FFE04A]">
+              {pt.alt} ·{" "}
+              <span className="font-sans text-[#FCF8EE]/70">{pt.note}</span>
             </p>
           </div>
         ))}
