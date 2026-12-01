@@ -6,11 +6,33 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import QRCode from "qrcode";
 
 // Spy mocks for Leaflet & QRCode
-const fitBoundsMock = vi.fn();
-const flyToMock = vi.fn();
-const removeMock = vi.fn();
-const setStyleMock = vi.fn();
-const bringToFrontMock = vi.fn();
+const {
+  fitBoundsMock,
+  flyToMock,
+  removeMock,
+  setStyleMock,
+  bringToFrontMock,
+  tileLayerAddToMock,
+  tileLayerRemoveMock,
+  tileLayerMock,
+} = vi.hoisted(() => {
+  const tileLayerAddToMock = vi.fn();
+  const tileLayerRemoveMock = vi.fn();
+  const tileLayerMock = vi.fn(() => ({
+    addTo: tileLayerAddToMock,
+    remove: tileLayerRemoveMock,
+  }));
+  return {
+    fitBoundsMock: vi.fn(),
+    flyToMock: vi.fn(),
+    removeMock: vi.fn(),
+    setStyleMock: vi.fn(),
+    bringToFrontMock: vi.fn(),
+    tileLayerAddToMock,
+    tileLayerRemoveMock,
+    tileLayerMock,
+  };
+});
 
 vi.mock("leaflet", () => {
   const circleMarker = vi.fn(() => ({
@@ -27,7 +49,7 @@ vi.mock("leaflet", () => {
         flyTo: flyToMock,
         remove: removeMock,
       })),
-      tileLayer: vi.fn(() => ({ addTo: vi.fn() })),
+      tileLayer: tileLayerMock,
       polygon: vi.fn(() => ({ addTo: vi.fn() })),
       circleMarker,
     },
@@ -133,12 +155,33 @@ describe("Final Review Fix Regression Tests", () => {
     expect(document.activeElement).toBe(recipeTrigger);
   });
 
-  it("Fix #5: RegionMapClient preserves initial fitBounds on mount and only calls flyTo after selection changes", () => {
+  it("Fix #5: RegionMapClient preserves initial fitBounds on mount, uses keyless satellite/topo tiles, and switches layers", () => {
+    const mapSrc = fs.readFileSync(
+      path.resolve(process.cwd(), "src/components/map/RegionMapClient.tsx"),
+      "utf8",
+    );
+    expect(mapSrc).not.toContain("cartocdn.com");
+
     const { rerender, unmount } = render(
       <RegionMapClient selectedId="comitan" onSelect={vi.fn()} />,
     );
     expect(fitBoundsMock).toHaveBeenCalledTimes(1);
     expect(flyToMock).not.toHaveBeenCalled();
+
+    // Verify satellite imagery + reference labels are loaded without API keys
+    expect(tileLayerMock).toHaveBeenCalledWith(
+      expect.stringContaining("World_Imagery"),
+      expect.any(Object),
+    );
+    expect(tileLayerAddToMock).toHaveBeenCalled();
+
+    // Switch to Topographic Relief layer and verify previous layers are removed
+    fireEvent.click(screen.getByRole("button", { name: /^Relieve$/i }));
+    expect(tileLayerRemoveMock).toHaveBeenCalled();
+    expect(tileLayerMock).toHaveBeenCalledWith(
+      expect.stringContaining("World_Topo_Map"),
+      expect.any(Object),
+    );
 
     rerender(<RegionMapClient selectedId="tzimol" onSelect={vi.fn()} />);
     expect(flyToMock).toHaveBeenCalledTimes(1);
