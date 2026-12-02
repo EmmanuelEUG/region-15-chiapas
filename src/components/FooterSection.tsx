@@ -2,8 +2,8 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { ArrowUp, Compass, Download, QrCode, X } from "lucide-react";
-import { MEDIA_ATTRIBUTIONS, REGION_OVERVIEW } from "@/data/region15";
+import { ArrowUp, ArrowUpRight, Compass, Download, QrCode, X } from "lucide-react";
+import { MEDIA_ATTRIBUTIONS, REGION_OVERVIEW, ROSAYABA_URL } from "@/data/region15";
 
 export function FooterSection() {
   const [qrOpen, setQrOpen] = useState(false);
@@ -80,6 +80,15 @@ export function FooterSection() {
           </div>
 
           <div className="flex flex-wrap gap-3">
+            <a
+              href={ROSAYABA_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-[#FFE04A] px-5 py-2.5 text-xs font-bold text-[#241C14] shadow-md transition hover:bg-[#FFF994]"
+            >
+              <span>Nuestra empresa: Rosayaba</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
             <button
               type="button"
               onClick={() => setQrOpen(true)}

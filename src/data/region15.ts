@@ -1,3 +1,5 @@
+export const ROSAYABA_URL = "https://rosayaba.vercel.app";
+
 export interface NavChapter {
   id: string;
   number: string;

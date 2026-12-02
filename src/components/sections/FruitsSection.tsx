@@ -3,8 +3,8 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { Citrus, Sparkles, Sprout } from "lucide-react";
-import { FEATURED_FRUIT, FRUIT_TREES } from "@/data/region15";
+import { ArrowUpRight, Citrus, Sparkles, Sprout } from "lucide-react";
+import { FEATURED_FRUIT, FRUIT_TREES, ROSAYABA_URL } from "@/data/region15";
 import {
   usePrefersReducedMotion,
   useWebGLSupported,
@@ -121,19 +121,30 @@ export function FruitsSection() {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-center gap-4 rounded-2xl border border-[#FFF994]/20 bg-[#35291E]/60 p-3.5">
-                <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-[#FFE04A]/35">
-                  <Image
-                    src={FEATURED_FRUIT.image}
-                    alt={FEATURED_FRUIT.imageAlt}
-                    fill
-                    sizes="96px"
-                    className="object-cover"
-                  />
+              <div className="mt-6 flex flex-col gap-3 rounded-2xl border border-[#FFF994]/25 bg-[#35291E]/75 p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-[#FFE04A]/35">
+                    <Image
+                      src={FEATURED_FRUIT.image}
+                      alt={FEATURED_FRUIT.imageAlt}
+                      fill
+                      sizes="96px"
+                      className="object-cover"
+                    />
+                  </div>
+                  <p className="text-xs leading-relaxed text-[#FFF994]/95">
+                    {FEATURED_FRUIT.nextStepNote}
+                  </p>
                 </div>
-                <p className="text-xs leading-relaxed text-[#FFF994]/90">
-                  {FEATURED_FRUIT.nextStepNote}
-                </p>
+                <a
+                  href={ROSAYABA_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full bg-[#FFE04A] px-4 py-2.5 text-xs font-bold text-[#241C14] shadow-md transition hover:bg-[#FFF994]"
+                >
+                  <span>Visitar Rosayaba</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
               </div>
             </div>
 
